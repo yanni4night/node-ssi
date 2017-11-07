@@ -1,6 +1,6 @@
 {
-  "name": "node-ssi",
-  "version": "0.3.2",
+  "name": "@tencent/node-ssi",
+  "version": "0.3.3",
   "description": "A SSI parser",
   "main": "index.js",
   "scripts": {
@@ -27,6 +27,7 @@
   },
   "dependencies": {
     "async": "~1.4.2",
-    "extend": "~3.0.0"
+    "extend": "~3.0.0",
+    "iconv-lite": "^0.4.19"
   }
 }
