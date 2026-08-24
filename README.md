@@ -1,3 +1,5 @@
+
+
 node-ssi
 ======
 
@@ -23,7 +25,7 @@ We only support parts of nginx ssi syntax:
 Note:
 
 * `file` includes are always relative to the baseDir provided in the options.
-* `virtual` includes are relative to the current file.
+* `virtual` includes are relative to the current file unless they start with `/`, in which case they are relative to `baseDir`.
 
 usage
 ======
@@ -81,4 +83,3 @@ MIT
 
 [david-dm-url]:https://david-dm.org/yanni4night/node-ssi
 [david-dm-image]:https://david-dm.org/yanni4night/node-ssi.svg
-
