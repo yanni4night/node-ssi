@@ -74,8 +74,8 @@ function resolve(tpl) {
                 break;
             case ifReg.test(matches[0]):
                 pat = String.prototype.trim.call(RegExp.$2 || "");
-                if (/([\w\$\.-]+)\s*(!)?=\s*([\w\.-]+)/.test(pat)) {
-                    val = RegExp.$3;
+                if (/([\w\$\.-]+)\s*(!?)={1,2}\s*(?:["']([^"']*)["']|([\w\.-]+))/.test(pat)) {
+                    val = RegExp.$3 !== undefined ? RegExp.$3 : RegExp.$4;
                     eq = RegExp.$2;
                     key = RegExp.$1.replace(/^\$/, '');
                     fnStr += 'if(' + key + (eq ? '!=' : '==') + '"' + val + '"){\n';
@@ -85,8 +85,8 @@ function resolve(tpl) {
                 break;
             case elifReg.test(matches[0]):
                 pat = String.prototype.trim.call(RegExp.$2 || "");
-                if (/([\w\$\.-]+)\s*(!)?=\s*([\w\.-]+)/.test(pat)) {
-                    val = RegExp.$3;
+                if (/([\w\$\.-]+)\s*(!?)={1,2}\s*(?:["']([^"']*)["']|([\w\.-]+))/.test(pat)) {
+                    val = RegExp.$3 !== undefined ? RegExp.$3 : RegExp.$4;
                     eq = RegExp.$2;
                     key = RegExp.$1.replace(/^\$/, '');
                     fnStr += '}else if(' + key + (eq ? '!=' : '==') + '"' + val + '"){\n';
